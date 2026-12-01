@@ -40,9 +40,9 @@ fi
 
 [ ! -f "${FILENAME}" ] && stderr "Failed to get ${FILENAME}." && exit 1
 
-lines=$(wc -l "${FILENAME}" | cut -d' ' -f1)
+lines=$(wc -l <"${FILENAME}" | tr -d ' ')
 if [ "${lines}" -eq 0 ] || [ "${lines}" -eq 1 ]; then
-    stats="single line with $(wc -c "${FILENAME}" | cut -d' ' -f1) chars"
+    stats="single line with $(wc -c <"${FILENAME}" | tr -d ' ') chars"
 else
     stats="${lines} lines"
 fi
