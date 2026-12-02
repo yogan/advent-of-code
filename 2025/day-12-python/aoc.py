@@ -1,4 +1,3 @@
-import sys
 import unittest
 
 
@@ -55,8 +54,8 @@ def shape_area(shape, quantity):
     raise ValueError(f"invalid shape {shape}")
 
 
-def parse():
-    *_, regions = open(filename).read().split("\n\n")
+def parse(text):
+    *_, regions = text.split("\n\n")
     return [parse_region(r) for r in regions.strip().split("\n")]
 
 
@@ -73,37 +72,6 @@ class Tests(unittest.TestCase):
         )
 
 
-def main():
-    failures = check(1, part1(parse()), 550)
-    exit(failures)
-
-
-def check(part, actual, expected=None):
-    failure = 0
-
-    if expected is None:
-        symbol = "🤔"
-        result = f"{actual}"
-    elif actual == expected:
-        symbol = "✅"
-        result = f"{actual}"
-    else:
-        symbol = "❌"
-        result = f"{actual} ≠ {expected}"
-        failure = 1
-
-    print(f"{symbol} Part {part}: {result}")
-    return failure
-
-
-if __name__ == "__main__":
-    flags = set(arg for arg in sys.argv[1:] if arg.startswith("-"))
-    args = [arg for arg in sys.argv[1:] if not arg.startswith("-")]
-
-    run_tests = "-t" in flags or "--test" in flags
-    filename = args[0] if args else "input.txt"
-
-    if run_tests:
-        unittest.main(argv=sys.argv[:1])
-
-    main()
+expected = {
+    "input": (550,),
+}

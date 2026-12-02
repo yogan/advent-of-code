@@ -1,5 +1,12 @@
-import sys
 import unittest
+
+
+def part1(banks):
+    return joltage(banks, 2)
+
+
+def part2(banks):
+    return joltage(banks, 12)
 
 
 def joltage(banks, digits):
@@ -17,8 +24,8 @@ def largest(batteries, digits):
     return digit + largest(batteries[i + 1 :], digits - 1)
 
 
-def parse():
-    return [line.strip() for line in open(filename).readlines()]
+def parse(text):
+    return [line.strip() for line in text.splitlines()]
 
 
 class Tests(unittest.TestCase):
@@ -34,45 +41,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(largest("818181911112111", 12), "888911112111")
 
 
-def main():
-    failures = 0
-    failures += check(1, joltage(parse(), 2), 357 if is_sample else 16973)
-    failures += check(
-        2, joltage(parse(), 12), 3121910778619 if is_sample else 168027167146027
-    )
-
-    exit(failures)
-
-
-def check(part, actual, expected=None):
-    failure = 0
-
-    if expected is None:
-        symbol = "🤔"
-        result = f"{actual}"
-    elif actual == expected:
-        symbol = "✅"
-        result = f"{actual}"
-    else:
-        symbol = "❌"
-        result = f"{actual} ≠ {expected}"
-        failure = 1
-
-    print(f"{symbol} Part {part}{' (sample)' if is_sample else ''}: {result}")
-    return failure
-
-
-if __name__ == "__main__":
-    flags = set(arg for arg in sys.argv[1:] if arg.startswith("-"))
-    args = [arg for arg in sys.argv[1:] if not arg.startswith("-")]
-
-    is_sample = "-s" in flags or "--sample" in flags
-    run_tests = "-t" in flags or "--test" in flags
-
-    filename = "sample.txt" if is_sample else "input.txt"
-    filename = args[0] if args else filename
-
-    if run_tests:
-        unittest.main(argv=sys.argv[:1])
-
-    main()
+expected = {
+    "sample": (357, 3121910778619),
+    "input": (16973, 168027167146027),
+}

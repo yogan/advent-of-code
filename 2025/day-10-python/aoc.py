@@ -1,4 +1,3 @@
-import sys
 import unittest
 from collections import deque
 
@@ -62,8 +61,8 @@ def button_to_incs(button, length):
     return [1 if i in button else 0 for i in range(length)]
 
 
-def parse():
-    return [parse_machine(line.strip()) for line in open(filename).readlines()]
+def parse(text):
+    return [parse_machine(line.strip()) for line in text.splitlines()]
 
 
 def parse_machine(line):
@@ -99,43 +98,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(button_to_incs([1, 3], 4), [0, 1, 0, 1])
 
 
-def main():
-    failures = 0
-    failures += check(1, part1(parse()), 7 if is_sample else 449)
-    failures += check(2, part2(parse()), 33 if is_sample else 17848)
-
-    exit(failures)
-
-
-def check(part, actual, expected=None):
-    failure = 0
-
-    if expected is None:
-        symbol = "🤔"
-        result = f"{actual}"
-    elif actual == expected:
-        symbol = "✅"
-        result = f"{actual}"
-    else:
-        symbol = "❌"
-        result = f"{actual} ≠ {expected}"
-        failure = 1
-
-    print(f"{symbol} Part {part}{' (sample)' if is_sample else ''}: {result}")
-    return failure
-
-
-if __name__ == "__main__":
-    flags = set(arg for arg in sys.argv[1:] if arg.startswith("-"))
-    args = [arg for arg in sys.argv[1:] if not arg.startswith("-")]
-
-    is_sample = "-s" in flags or "--sample" in flags
-    run_tests = "-t" in flags or "--test" in flags
-
-    filename = "sample.txt" if is_sample else "input.txt"
-    filename = args[0] if args else filename
-
-    if run_tests:
-        unittest.main(argv=sys.argv[:1])
-
-    main()
+expected = {
+    "sample": (7, 33),
+    "input": (449, 17848),
+}

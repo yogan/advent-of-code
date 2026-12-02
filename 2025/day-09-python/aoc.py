@@ -1,4 +1,3 @@
-import sys
 import unittest
 
 
@@ -37,10 +36,8 @@ def inside(p1, p2, rectangle):
         return c_min < c1 < c_max and r1 < r_max and r_min < r2
 
 
-def parse():
-    return [
-        tuple(map(int, line.strip().split(","))) for line in open(filename).readlines()
-    ]
+def parse(text):
+    return [tuple(map(int, line.strip().split(","))) for line in text.splitlines()]
 
 
 class Tests(unittest.TestCase):
@@ -67,44 +64,7 @@ class Tests(unittest.TestCase):
         self.assertFalse(inside((2, 3), (7, 3), rectangle))
 
 
-def main():
-    p1, p2 = solve(parse())
-
-    failures = 0
-    failures += check(1, p1, 50 if is_sample else 4746238001)
-    failures += check(2, p2, 24 if is_sample else 1552139370)
-    exit(failures)
-
-
-def check(part, actual, expected=None):
-    failure = 0
-
-    if expected is None:
-        symbol = "🤔"
-        result = f"{actual}"
-    elif actual == expected:
-        symbol = "✅"
-        result = f"{actual}"
-    else:
-        symbol = "❌"
-        result = f"{actual} ≠ {expected}"
-        failure = 1
-
-    print(f"{symbol} Part {part}{' (sample)' if is_sample else ''}: {result}")
-    return failure
-
-
-if __name__ == "__main__":
-    flags = set(arg for arg in sys.argv[1:] if arg.startswith("-"))
-    args = [arg for arg in sys.argv[1:] if not arg.startswith("-")]
-
-    is_sample = "-s" in flags or "--sample" in flags
-    run_tests = "-t" in flags or "--test" in flags
-
-    filename = "sample.txt" if is_sample else "input.txt"
-    filename = args[0] if args else filename
-
-    if run_tests:
-        unittest.main(argv=sys.argv[:1])
-
-    main()
+expected = {
+    "sample": (50, 24),
+    "input": (4746238001, 1552139370),
+}

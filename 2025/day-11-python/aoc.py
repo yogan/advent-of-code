@@ -1,4 +1,3 @@
-import sys
 from collections import deque
 
 
@@ -33,51 +32,16 @@ def count_paths(graph, start, end, memo=None):
     return paths
 
 
-def parse(filename):
+def parse(text):
     graph = dict()
-    for line in open(filename).readlines():
+    for line in text.splitlines():
         source, targets = line.strip().split(": ")
         graph[source] = targets.split()
     return graph
 
 
-def main():
-    if is_sample:
-        p1 = part1(parse("sample1.txt"))
-        p2 = part2(parse("sample2.txt"))
-    else:
-        graph = parse("input.txt")
-        p1 = part1(graph)
-        p2 = part2(graph)
-
-    failures = 0
-    failures += check(1, p1, 5 if is_sample else 749)
-    failures += check(2, p2, 2 if is_sample else 420257875695750)
-
-    exit(failures)
-
-
-def check(part, actual, expected=None):
-    failure = 0
-
-    if expected is None:
-        symbol = "🤔"
-        result = f"{actual}"
-    elif actual == expected:
-        symbol = "✅"
-        result = f"{actual}"
-    else:
-        symbol = "❌"
-        result = f"{actual} ≠ {expected}"
-        failure = 1
-
-    print(f"{symbol} Part {part}{' (sample)' if is_sample else ''}: {result}")
-    return failure
-
-
-if __name__ == "__main__":
-    flags = set(arg for arg in sys.argv[1:] if arg.startswith("-"))
-    args = [arg for arg in sys.argv[1:] if not arg.startswith("-")]
-    is_sample = "-s" in flags or "--sample" in flags
-
-    main()
+expected = {
+    "sample1": (5, ...),
+    "sample2": (..., 2),
+    "input": (749, 420257875695750),
+}
