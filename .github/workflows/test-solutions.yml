@@ -22,6 +22,7 @@ jobs:
       changes-2023: ${{ steps.git-diff-check.outputs.changes-2023 }}
       changes-2024: ${{ steps.git-diff-check.outputs.changes-2024 }}
       changes-2025: ${{ steps.git-diff-check.outputs.changes-2025 }}
+      changes-2026: ${{ steps.git-diff-check.outputs.changes-2026 }}
       changes-ci: ${{ steps.git-diff-check.outputs.changes-ci }}
       changes-scripts: ${{ steps.git-diff-check.outputs.changes-scripts }}
       changes-vim: ${{ steps.git-diff-check.outputs.changes-vim }}
@@ -99,6 +100,11 @@ jobs:
             target: '2025'
             command: './scripts/test-days.sh 2025'
             condition: ${{ github.event.schedule || needs.check-changes.outputs.changes-2025 != '0' || needs.check-changes.outputs.changes-ci != '0' || needs.check-changes.outputs.changes-scripts != '0' }}
+
+          - name: '2026'
+            target: '2026'
+            command: './scripts/test-days.sh 2026'
+            condition: ${{ github.event.schedule || needs.check-changes.outputs.changes-2026 != '0' || needs.check-changes.outputs.changes-ci != '0' || needs.check-changes.outputs.changes-scripts != '0' }}
 
           - name: 'Vim'
             target: 'vim'
