@@ -1,28 +1,17 @@
 import sys
 from collections import Counter
+from math import prod
 
 
-def part1(ns):
-    return mult(list(map(first, ns[:3])))
-
-def part2(ns):
-    return mult(list(map(first, ns[-3:])))
-
-def first(tpl):
-    return tpl[0]
-
-def mult(lst):
-    return lst[0] * lst[1] * lst[2]
-
-def parse():
-    nums = [int(line) for line in open(filename).readlines()]
-    return Counter(nums).most_common()
+def solve(part):
+    ranks = Counter(map(int, open(filename).read().split())).most_common()
+    return prod(n for n, _ in (ranks[:3] if part == 1 else ranks[-3:]))
 
 
 def main():
     failures = 0
-    failures += check(1, part1(parse()), 186276 if is_sample else 129518750)
-    failures += check(2, part2(parse()), 193050 if is_sample else 284756420)
+    failures += check(1, solve(1), 186276 if is_sample else 129518750)
+    failures += check(2, solve(2), 193050 if is_sample else 284756420)
 
     exit(failures)
 
