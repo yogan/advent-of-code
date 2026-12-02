@@ -1,10 +1,9 @@
-import sys
 import unittest
 from collections import deque
 
 
-def parse(filename):
-    return [line.strip() for line in open(filename).readlines()]
+def parse(text):
+    return find_regions([line.strip() for line in text.splitlines()])
 
 
 def part1(regions):
@@ -232,29 +231,7 @@ class Tests(unittest.TestCase):
         )
 
 
-if __name__ == "__main__":
-    flags = set(arg for arg in sys.argv[1:] if arg.startswith("-"))
-    args = [arg for arg in sys.argv[1:] if not arg.startswith("-")]
-
-    filename = "sample.txt" if "-s" in flags or "--sample" in flags else "input.txt"
-    filename = args[0] if args else filename
-    is_sample = filename.startswith("sample")
-    run_tests = "-t" in flags or "--test" in flags
-
-    if run_tests:
-        unittest.main(argv=sys.argv[:1])
-
-    def check(part, actual, expected=None):
-        print(f"Part {part}{' (sample)' if is_sample else ''}: {actual} ", end="")
-        if expected is None:
-            print("❔")
-        else:
-            if actual != expected:
-                print(f"≠ {expected} ❌")
-                exit(1)
-            print("✅")
-
-    regions = find_regions(parse(filename))
-
-    check(1, part1(regions), 1930 if is_sample else 1361494)
-    check(2, part2(regions), 1206 if is_sample else 830516)
+expected = {
+    "sample": (1930, 1206),
+    "input": (1361494, 830516),
+}

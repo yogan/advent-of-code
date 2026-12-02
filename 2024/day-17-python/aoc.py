@@ -1,11 +1,18 @@
-import sys
-
-
-def parse(filename):
-    reg_str, prog_str = open(filename).read().strip().split("\n\n")
+def parse(text):
+    reg_str, prog_str = text.strip().split("\n\n")
     regs = [int(line.strip().split(": ")[1]) for line in reg_str.split("\n")]
     prog = [int(op) for op in prog_str.strip().split(": ")[1].split(",")]
     return prog, *regs
+
+
+def part1(computer):
+    prog, a, b, c = computer
+    return ",".join(str(n) for n in run(prog, a, b, c))
+
+
+def part2(computer):
+    prog, *_ = computer
+    return find_quine(prog)
 
 
 def run(prog, a, b, c):
@@ -74,27 +81,7 @@ def find_quine(goal, res=0):
                 return next
 
 
-if __name__ == "__main__":
-    flags = set(arg for arg in sys.argv[1:] if arg.startswith("-"))
-    args = [arg for arg in sys.argv[1:] if not arg.startswith("-")]
-
-    filename = "sample.txt" if "-s" in flags or "--sample" in flags else "input.txt"
-    filename = args[0] if args else filename
-    is_sample = filename.startswith("sample")
-
-    def check(part, actual, expected=None):
-        print(f"Part {part}{' (sample)' if is_sample else ''}: {actual} ", end="")
-        if expected is None:
-            print("❔")
-        else:
-            if actual != expected:
-                print(f"≠ {expected} ❌")
-                exit(1)
-            print("✅")
-
-    prog, a, b, c = parse(filename)
-    part1 = ",".join(str(n) for n in run(prog, a, b, c))
-    part2 = "n/a" if is_sample else find_quine(prog)
-
-    check(1, part1, "4,6,3,5,6,3,5,2,1,0" if is_sample else "3,6,7,0,5,7,3,1,4")
-    check(2, part2, "n/a" if is_sample else 164278496489149)
+expected = {
+    "sample": ("4,6,3,5,6,3,5,2,1,0", ...),
+    "input": ("3,6,7,0,5,7,3,1,4", 164278496489149),
+}

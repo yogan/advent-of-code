@@ -1,15 +1,18 @@
-import sys
 import unittest
 
 
-def parse(filename):
+def parse(text):
     robots = []
-    for line in open(filename).readlines():
+    for line in text.splitlines():
         p, v = line.strip().split()
         px, py = p[2:].split(",")
         vx, vy = v[2:].split(",")
         robots.append({"p": (int(px), int(py)), "v": (int(vx), int(vy))})
     return robots
+
+
+def dimensions(sample):
+    return (11, 7) if sample else (101, 103)
 
 
 def simulate(robots, seconds, max_x, max_y):
@@ -49,13 +52,15 @@ def print_grid(positions, max_x, max_y):
         print(line)
 
 
-def part1(robots, max_x, max_y):
+def part1(robots, sample):
+    max_x, max_y = dimensions(sample)
     positions = simulate(robots, 100, max_x, max_y)
     tl, tr, bl, br = count_quadrants(positions, max_x, max_y)
     return tl * tr * bl * br
 
 
-def part2(robots, max_x, max_y, visualize):
+def part2(robots, sample, visualize):
+    max_x, max_y = dimensions(sample)
     max_unique_positions = 0
     easter_egg_second = None
 
@@ -109,34 +114,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(count_quadrants(positions, max_x, max_y), (1, 3, 4, 1))
 
 
-if __name__ == "__main__":
-    flags = set(arg for arg in sys.argv[1:] if arg.startswith("-"))
-    args = [arg for arg in sys.argv[1:] if not arg.startswith("-")]
-
-    filename = "sample.txt" if "-s" in flags or "--sample" in flags else "input.txt"
-    filename = args[0] if args else filename
-    is_sample = filename.startswith("sample")
-    run_tests = "-t" in flags or "--test" in flags
-    visualize = "-v" in flags or "--visualize" in flags
-
-    if run_tests:
-        unittest.main(argv=sys.argv[:1])
-
-    def check(part, actual, expected=None):
-        print(f"Part {part}{' (sample)' if is_sample else ''}: {actual} ", end="")
-        if expected is None:
-            print("❔")
-        else:
-            if actual != expected:
-                print(f"≠ {expected} ❌")
-                exit(1)
-            print("✅")
-
-    robots = parse(filename)
-    max_x = 11 if is_sample else 101
-    max_y = +7 if is_sample else 103
-    p1 = part1(robots, max_x, max_y)
-    p2 = "n/a" if is_sample else part2(robots, max_x, max_y, visualize)
-
-    check(1, p1, 12 if is_sample else 222208000)
-    check(2, p2, "n/a" if is_sample else 7623)
+expected = {
+    "sample": (12, ...),
+    "input": (222208000, 7623),
+}

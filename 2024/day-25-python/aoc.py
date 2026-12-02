@@ -1,8 +1,8 @@
-import sys
 import unittest
 
 
-def part1(locks, keys, height):
+def part1(schematics):
+    locks, keys, height = schematics
     result = 0
     for lock in locks:
         for key in keys:
@@ -10,7 +10,8 @@ def part1(locks, keys, height):
     return result
 
 
-def parse(blocks):
+def parse(text):
+    blocks = text.split("\n\n")
     height = blocks[0].count("\n") - 1
     empty, full = "." * height, "#" * height
     locks, keys = [], []
@@ -34,8 +35,7 @@ def heights(lines):
 
 class Tests(unittest.TestCase):
     def test_parse(self):
-        blocks = open("sample.txt").read().split("\n\n")
-        locks, keys, _ = parse(blocks)
+        locks, keys, _ = parse(open("sample.txt").read())
         self.assertEqual(
             locks,
             [
@@ -53,29 +53,7 @@ class Tests(unittest.TestCase):
         )
 
 
-if __name__ == "__main__":
-    flags = set(arg for arg in sys.argv[1:] if arg.startswith("-"))
-    args = [arg for arg in sys.argv[1:] if not arg.startswith("-")]
-
-    filename = "sample.txt" if "-s" in flags or "--sample" in flags else "input.txt"
-    filename = args[0] if args else filename
-    is_sample = filename.startswith("sample")
-    run_tests = "-t" in flags or "--test" in flags
-
-    if run_tests:
-        unittest.main(argv=sys.argv[:1])
-
-    def check(part, actual, expected=None):
-        print(f"Part {part}{' (sample)' if is_sample else ''}: {actual} ", end="")
-        if expected is None:
-            print("❔")
-        else:
-            if actual != expected:
-                print(f"≠ {expected} ❌")
-                exit(1)
-            print("✅")
-
-    blocks = open(filename).read().split("\n\n")
-    locks, keys, height = parse(blocks)
-
-    check(1, part1(locks, keys, height), 3 if is_sample else 3287)
+expected = {
+    "sample": (3,),
+    "input": (3287,),
+}

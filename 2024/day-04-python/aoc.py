@@ -1,9 +1,12 @@
-import sys
 import unittest
 
 
-def parse():
-    return [line.strip() for line in open(filename).readlines()]
+def parse(text):
+    return [line.strip() for line in text.splitlines()]
+
+
+def solve(letters):
+    return count_xmas(letters), count_x_mas(letters)
 
 
 def count_xmas(letters):
@@ -142,31 +145,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(count_x_mas(self.sample), 9)
 
 
-if __name__ == "__main__":
-    flags = set(arg for arg in sys.argv[1:] if arg.startswith("-"))
-    args = [arg for arg in sys.argv[1:] if not arg.startswith("-")]
-
-    filename = "sample.txt" if "-s" in flags or "--sample" in flags else "input.txt"
-    filename = args[0] if args else filename
-    is_sample = filename.startswith("sample")
-    run_tests = "-t" in flags or "--test" in flags
-
-    if run_tests:
-        unittest.main(argv=sys.argv[:1])
-
-    def check(part, actual, expected=None):
-        print(f"Part {part}{' (sample)' if is_sample else ''}: {actual} ", end="")
-        if expected is None:
-            print("❔")
-        else:
-            if actual != expected:
-                print(f"≠ {expected} ❌")
-                exit(1)
-            print("✅")
-
-    lines = parse()
-    part1 = count_xmas(lines)
-    part2 = count_x_mas(lines)
-
-    check(1, part1, 18 if is_sample else 2583)
-    check(2, part2, 9 if is_sample else 1978)
+expected = {
+    "sample": (18, 9),
+    "input": (2583, 1978),
+}

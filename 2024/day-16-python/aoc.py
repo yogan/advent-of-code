@@ -1,9 +1,8 @@
-import sys
 from queue import PriorityQueue
 
 
-def parse(filename):
-    maze = [line.strip() for line in open(filename).readlines()]
+def parse(text):
+    maze = [line.strip() for line in text.splitlines()]
     rows, cols = len(maze), len(maze[0])
     start, end = None, None
     nodes = set()
@@ -16,6 +15,10 @@ def parse(filename):
             if maze[r][c] != "#":
                 nodes.add((r, c))
     return nodes, start, end
+
+
+def solve(maze):
+    return shortest_path(*maze)
 
 
 def shortest_path(nodes, start, end):
@@ -90,28 +93,7 @@ def shortest_path(nodes, start, end):
     return dist, len(nodes_on_path)
 
 
-if __name__ == "__main__":
-    flags = set(arg for arg in sys.argv[1:] if arg.startswith("-"))
-    args = [arg for arg in sys.argv[1:] if not arg.startswith("-")]
-
-    filename = "sample.txt" if "-s" in flags or "--sample" in flags else "input.txt"
-    filename = args[0] if args else filename
-    is_sample = filename.startswith("sample")
-
-    def check(part, actual, expected=None):
-        print(f"Part {part}{' (sample)' if is_sample else ''}: {actual} ", end="")
-        if expected is None:
-            print("❔")
-        else:
-            if actual != expected:
-                print(f"≠ {expected} ❌")
-                exit(1)
-            print("✅")
-
-    nodes, start, end = parse(filename)
-    distance, nodes_on_path = shortest_path(nodes, start, end)
-    part1 = distance
-    part2 = nodes_on_path
-
-    check(1, part1, 7036 if is_sample else 72400)
-    check(2, part2, 45 if is_sample else 435)
+expected = {
+    "sample": (7036, 45),
+    "input": (72400, 435),
+}

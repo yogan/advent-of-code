@@ -1,9 +1,13 @@
-import sys
 import unittest
 
 
-def parse():
-    return list(map(list, (open(filename).read().split())))
+def parse(text):
+    return list(map(list, text.split()))
+
+
+def solve(lab):
+    _, visited = travel([row.copy() for row in lab], find_guard(lab))
+    return len(visited), count_loops(lab, visited)
 
 
 def travel(lab, guard_start):
@@ -62,7 +66,7 @@ def find_guard(lab):
     raise ValueError("Guard not found")
 
 
-def part2(lab, visited):
+def count_loops(lab, visited):
     guard_start = find_guard(lab)
     candidates = [pos for pos in visited if pos != guard_start]
 
@@ -96,32 +100,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(len(visited), 41)
 
 
-if __name__ == "__main__":
-    flags = set(arg for arg in sys.argv[1:] if arg.startswith("-"))
-    args = [arg for arg in sys.argv[1:] if not arg.startswith("-")]
-
-    filename = "sample.txt" if "-s" in flags or "--sample" in flags else "input.txt"
-    filename = args[0] if args else filename
-    is_sample = filename.startswith("sample")
-    run_tests = "-t" in flags or "--test" in flags
-
-    if run_tests:
-        unittest.main(argv=sys.argv[:1])
-
-    def check(part, actual, expected=None):
-        print(f"Part {part}{' (sample)' if is_sample else ''}: {actual} ", end="")
-        if expected is None:
-            print("❔")
-        else:
-            if actual != expected:
-                print(f"≠ {expected} ❌")
-                exit(1)
-            print("✅")
-
-    lab = parse()
-    _, visited = travel([row.copy() for row in lab], find_guard(lab))
-    p1 = len(visited)
-    p2 = part2(lab, visited)
-
-    check(1, p1, 41 if is_sample else 4973)
-    check(2, p2, 6 if is_sample else 1482)
+expected = {
+    "sample": (41, 6),
+    "input": (4973, 1482),
+}

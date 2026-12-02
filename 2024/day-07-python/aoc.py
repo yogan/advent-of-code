@@ -1,10 +1,9 @@
-import sys
 import unittest
 from itertools import product
 
 
-def parse():
-    return [parse_line(line) for line in open(filename).readlines()]
+def parse(text):
+    return [parse_line(line) for line in text.splitlines()]
 
 
 def parse_line(line):
@@ -112,31 +111,7 @@ class Tests(unittest.TestCase):
         self.assertTrue(possible(292, [11, 6, 16, 20], concat=True))
 
 
-if __name__ == "__main__":
-    flags = set(arg for arg in sys.argv[1:] if arg.startswith("-"))
-    args = [arg for arg in sys.argv[1:] if not arg.startswith("-")]
-
-    filename = "sample.txt" if "-s" in flags or "--sample" in flags else "input.txt"
-    filename = args[0] if args else filename
-    is_sample = filename.startswith("sample")
-    run_tests = "-t" in flags or "--test" in flags
-
-    if run_tests:
-        unittest.main(argv=sys.argv[:1])
-
-    def check(part, actual, expected=None):
-        print(f"Part {part}{' (sample)' if is_sample else ''}: {actual} ", end="")
-        if expected is None:
-            print("❔")
-        else:
-            if actual != expected:
-                print(f"≠ {expected} ❌")
-                exit(1)
-            print("✅")
-
-    lines = parse()
-    p1 = part1(lines)
-    p2 = part2(lines)
-
-    check(1, p1, 3749 if is_sample else 663613490587)
-    check(2, p2, 11387 if is_sample else 110365987435001)
+expected = {
+    "sample": (3749, 11387),
+    "input": (663613490587, 110365987435001),
+}

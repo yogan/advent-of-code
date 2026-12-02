@@ -1,9 +1,15 @@
-import sys
 import unittest
 
 
-def parse(filename):
-    return [[int(c) for c in list(line.strip())] for line in open(filename).readlines()]
+def parse(text):
+    return [[int(c) for c in list(line.strip())] for line in text.splitlines()]
+
+
+def solve(grid):
+    scores_and_ratings = [score_and_rating(grid, head) for head in trailheads(grid)]
+    p1 = sum(score for score, _ in scores_and_ratings)
+    p2 = sum(rating for _, rating in scores_and_ratings)
+    return p1, p2
 
 
 def trailheads(grid):
@@ -92,33 +98,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(neighbors((7, 7), R, C), {(6, 7), (7, 6)})
 
 
-if __name__ == "__main__":
-    flags = set(arg for arg in sys.argv[1:] if arg.startswith("-"))
-    args = [arg for arg in sys.argv[1:] if not arg.startswith("-")]
-
-    filename = "sample.txt" if "-s" in flags or "--sample" in flags else "input.txt"
-    filename = args[0] if args else filename
-    is_sample = filename.startswith("sample")
-    run_tests = "-t" in flags or "--test" in flags
-
-    if run_tests:
-        unittest.main(argv=sys.argv[:1])
-
-    def check(part, actual, expected=None):
-        print(f"Part {part}{' (sample)' if is_sample else ''}: {actual} ", end="")
-        if expected is None:
-            print("❔")
-        else:
-            if actual != expected:
-                print(f"≠ {expected} ❌")
-                exit(1)
-            print("✅")
-
-    grid = parse(filename)
-    scores_and_ratings = [score_and_rating(grid, head) for head in trailheads(grid)]
-
-    p1 = sum(score for score, _ in scores_and_ratings)
-    p2 = sum(rating for _, rating in scores_and_ratings)
-
-    check(1, p1, 36 if is_sample else 698)
-    check(2, p2, 81 if is_sample else 1436)
+expected = {
+    "sample": (36, 81),
+    "input": (698, 1436),
+}

@@ -1,8 +1,13 @@
-import sys
+def part1(text):
+    return run(*parse_warehouse(text))
 
 
-def parse(filename, wide=False):
-    map, moves = open(filename).read().strip().split("\n\n")
+def part2(text):
+    return run(*parse_warehouse(text, wide=True), wide=True)
+
+
+def parse_warehouse(text, wide=False):
+    map, moves = text.strip().split("\n\n")
     robot = None
     boxes = []
     walls = []
@@ -150,29 +155,7 @@ def run(robot, boxes, walls, moves, wide=False):
     return sum(gps(box, wide) for box in boxes)
 
 
-if __name__ == "__main__":
-    flags = set(arg for arg in sys.argv[1:] if arg.startswith("-"))
-    args = [arg for arg in sys.argv[1:] if not arg.startswith("-")]
-
-    filename = "sample.txt" if "-s" in flags or "--sample" in flags else "input.txt"
-    filename = args[0] if args else filename
-    is_sample = filename.startswith("sample")
-
-    def check(part, actual, expected=None):
-        print(f"Part {part}{' (sample)' if is_sample else ''}: {actual} ", end="")
-        if expected is None:
-            print("❔")
-        else:
-            if actual != expected:
-                print(f"≠ {expected} ❌")
-                exit(1)
-            print("✅")
-
-    robot, boxes, walls, moves = parse(filename)
-    p1 = run(robot, boxes, walls, moves)
-
-    robot, boxes, walls, moves = parse(filename, wide=True)
-    p2 = run(robot, boxes, walls, moves, wide=True)
-
-    check(1, p1, 10092 if is_sample else 1485257)
-    check(2, p2, 9021 if is_sample else 1475512)
+expected = {
+    "sample": (10092, 9021),
+    "input": (1485257, 1475512),
+}

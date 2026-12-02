@@ -1,16 +1,23 @@
-import sys
 import unittest
 
 
-def parse(filename):
+def parse(text):
     dict = {}
-    for num_str in open(filename).read().split():
+    for num_str in text.split():
         num = int(num_str)
         if num in dict:
             dict[num] += 1
         else:
             dict[num] = 1
     return dict
+
+
+def part1(stones):
+    return blinkblink(stones, 25)
+
+
+def part2(stones):
+    return blinkblink(stones, 75)
 
 
 def blinkblink(stones, times):
@@ -52,31 +59,7 @@ class Tests(unittest.TestCase):
         )
 
 
-if __name__ == "__main__":
-    flags = set(arg for arg in sys.argv[1:] if arg.startswith("-"))
-    args = [arg for arg in sys.argv[1:] if not arg.startswith("-")]
-
-    filename = "sample.txt" if "-s" in flags or "--sample" in flags else "input.txt"
-    filename = args[0] if args else filename
-    is_sample = filename.startswith("sample")
-    run_tests = "-t" in flags or "--test" in flags
-
-    if run_tests:
-        unittest.main(argv=sys.argv[:1])
-
-    def check(part, actual, expected=None):
-        print(f"Part {part}{' (sample)' if is_sample else ''}: {actual} ", end="")
-        if expected is None:
-            print("❔")
-        else:
-            if actual != expected:
-                print(f"≠ {expected} ❌")
-                exit(1)
-            print("✅")
-
-    stones = parse(filename)
-    p1 = blinkblink(stones, 25)
-    p2 = blinkblink(stones, 75)
-
-    check(1, p1, 55312 if is_sample else 233050)
-    check(2, p2, 65601038650482 if is_sample else 276661131175807)
+expected = {
+    "sample": (55312, 65601038650482),
+    "input": (233050, 276661131175807),
+}

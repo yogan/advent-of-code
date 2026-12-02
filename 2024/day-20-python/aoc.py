@@ -1,10 +1,9 @@
-import sys
 import unittest
 from collections import deque
 
 
-def parse(filename):
-    grid = [line.strip() for line in open(filename).readlines()]
+def parse(text):
+    grid = [line.strip() for line in text.splitlines()]
     rows, cols = len(grid), len(grid[0])
     start, end = (-1, -1), (-1, -1)
     for r in range(rows):
@@ -14,6 +13,13 @@ def parse(filename):
             elif grid[r][c] == "E":
                 end = (r, c)
     return grid, rows, cols, start, end
+
+
+def solve(racetrack, sample):
+    path = shortest_path(*racetrack)
+    p1 = possible_cheats(path, min_saving=10 if sample else 100, max_cheat_length=2)
+    p2 = possible_cheats(path, min_saving=50 if sample else 100, max_cheat_length=20)
+    return p1, p2
 
 
 def shortest_path(grid, rows, cols, start, end):
@@ -57,43 +63,13 @@ def possible_cheats(path, min_saving, max_cheat_length):
 
 class Tests(unittest.TestCase):
     def test_shortest_path(self):
-        grid, rows, cols, start, end = parse("sample.txt")
+        grid, rows, cols, start, end = parse(open("sample.txt").read())
         path = shortest_path(grid, rows, cols, start, end)
         assert path is not None
         self.assertEqual(len(path) - 1, 84)
 
 
-if __name__ == "__main__":
-    flags = set(arg for arg in sys.argv[1:] if arg.startswith("-"))
-    args = [arg for arg in sys.argv[1:] if not arg.startswith("-")]
-
-    filename = "sample.txt" if "-s" in flags or "--sample" in flags else "input.txt"
-    filename = args[0] if args else filename
-    is_sample = filename.startswith("sample")
-    run_tests = "-t" in flags or "--test" in flags
-
-    if run_tests:
-        unittest.main(argv=sys.argv[:1])
-
-    def check(part, actual, expected=None):
-        print(f"Part {part}{' (sample)' if is_sample else ''}: {actual} ", end="")
-        if expected is None:
-            print("❔")
-        else:
-            if actual != expected:
-                print(f"≠ {expected} ❌")
-                exit(1)
-            print("✅")
-
-    grid, rows, cols, start, end = parse(filename)
-    no_cheat_path = shortest_path(grid, rows, cols, start, end)
-
-    p1 = possible_cheats(
-        no_cheat_path, min_saving=10 if is_sample else 100, max_cheat_length=2
-    )
-    p2 = possible_cheats(
-        no_cheat_path, min_saving=50 if is_sample else 100, max_cheat_length=20
-    )
-
-    check(1, p1, 10 if is_sample else 1409)
-    check(2, p2, 285 if is_sample else 1012821)
+expected = {
+    "sample": (10, 285),
+    "input": (1409, 1012821),
+}

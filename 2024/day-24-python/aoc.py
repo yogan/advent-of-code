@@ -1,4 +1,3 @@
-import sys
 from collections import deque
 from itertools import combinations
 from random import randint
@@ -6,8 +5,8 @@ from random import randint
 from tqdm import tqdm
 
 
-def parse():
-    vs, gs = open(filename).read().split("\n\n")
+def parse(text):
+    vs, gs = text.split("\n\n")
     values = dict()
     for line in vs.splitlines():
         wire, value = line.split(": ")
@@ -18,6 +17,16 @@ def parse():
         gate = {"a": a, "b": b, "op": op, "out": out}
         gates.append(gate)
     return values, gates
+
+
+def part1(circuit):
+    values, gates = circuit
+    return simulate(values, gates)
+
+
+def part2(circuit):
+    _, gates = circuit
+    return find_wire_swaps(gates)
 
 
 def simulate(values, gates):
@@ -128,27 +137,7 @@ def find_wire_swaps(gates):
             swap_outs(o1, o2, gates)
 
 
-if __name__ == "__main__":
-    flags = set(arg for arg in sys.argv[1:] if arg.startswith("-"))
-    args = [arg for arg in sys.argv[1:] if not arg.startswith("-")]
-
-    filename = "sample.txt" if "-s" in flags or "--sample" in flags else "input.txt"
-    filename = args[0] if args else filename
-    is_sample = filename.startswith("sample")
-
-    def check(part, actual, expected=None):
-        print(f"Part {part}{' (sample)' if is_sample else ''}: {actual} ", end="")
-        if expected is None:
-            print("❔")
-        else:
-            if actual != expected:
-                print(f"≠ {expected} ❌")
-                exit(1)
-            print("✅")
-
-    values, gates = parse()
-    part1 = simulate(values, gates)
-    part2 = "n/a" if is_sample else find_wire_swaps(gates)
-
-    check(1, part1, 2024 if is_sample else 65740327379952)
-    check(2, part2, "n/a" if is_sample else "bgs,pqc,rjm,swt,wsv,z07,z13,z31")
+expected = {
+    "sample": (2024, ...),
+    "input": (65740327379952, "bgs,pqc,rjm,swt,wsv,z07,z13,z31"),
+}

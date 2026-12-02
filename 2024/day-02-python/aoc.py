@@ -1,12 +1,19 @@
-import sys
 import unittest
 
 
-def parse():
+def parse(text):
     return [
         [int(num) for num in line.strip().split()]
-        for line in open(filename).readlines()
+        for line in text.splitlines()
     ]
+
+
+def part1(reports):
+    return sum(is_safe(report) for report in reports)
+
+
+def part2(reports):
+    return sum(is_safe_enough(report) for report in reports)
 
 
 def is_safe(levels):
@@ -36,31 +43,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(is_safe_enough([1, 3, 6, 7, 9]), True)
 
 
-if __name__ == "__main__":
-    flags = set(arg for arg in sys.argv[1:] if arg.startswith("-"))
-    args = [arg for arg in sys.argv[1:] if not arg.startswith("-")]
-
-    filename = "sample.txt" if "-s" in flags or "--sample" in flags else "input.txt"
-    filename = args[0] if args else filename
-    is_sample = filename.startswith("sample")
-    run_tests = "-t" in flags or "--test" in flags
-
-    if run_tests:
-        unittest.main(argv=sys.argv[:1])
-
-    def check(part, actual, expected=None):
-        print(f"Part {part}{' (sample)' if is_sample else ''}: {actual} ", end="")
-        if expected is None:
-            print("❔")
-        else:
-            if actual != expected:
-                print(f"≠ {expected} ❌")
-                exit(1)
-            print("✅")
-
-    reports = parse()
-    part1 = sum(is_safe(report) for report in reports)
-    part2 = sum(is_safe_enough(report) for report in reports)
-
-    check(1, part1, 2 if is_sample else 252)
-    check(2, part2, 4 if is_sample else 324)
+expected = {
+    "sample": (2, 4),
+    "input": (252, 324),
+}

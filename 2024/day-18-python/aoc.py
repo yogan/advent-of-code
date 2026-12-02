@@ -1,11 +1,22 @@
-import sys
-
-
-def parse():
+def parse(text):
     return [
         tuple(int(num) for num in line.strip().split(","))
-        for line in open(filename).readlines()
+        for line in text.splitlines()
     ]
+
+
+def part1(memory, sample):
+    take, size = dimensions(sample)
+    return shortest_path(memory, take, size)
+
+
+def part2(memory, sample):
+    take, size = dimensions(sample)
+    return find_first_blocking_byte(memory, take, size)
+
+
+def dimensions(sample):
+    return (12, 6) if sample else (1024, 70)
 
 
 def shortest_path(memory, bytes, size):
@@ -42,29 +53,7 @@ def find_first_blocking_byte(memory, start, size):
     return f"{memory[left-1][0]},{memory[left-1][1]}"
 
 
-if __name__ == "__main__":
-    flags = set(arg for arg in sys.argv[1:] if arg.startswith("-"))
-    args = [arg for arg in sys.argv[1:] if not arg.startswith("-")]
-
-    filename = "sample.txt" if "-s" in flags or "--sample" in flags else "input.txt"
-    filename = args[0] if args else filename
-    is_sample = filename.startswith("sample")
-
-    def check(part, actual, expected=None):
-        print(f"Part {part}{' (sample)' if is_sample else ''}: {actual} ", end="")
-        if expected is None:
-            print("❔")
-        else:
-            if actual != expected:
-                print(f"≠ {expected} ❌")
-                exit(1)
-            print("✅")
-
-    memory = parse()
-    take = 12 if is_sample else 1024
-    size = +6 if is_sample else 70
-    part1 = shortest_path(memory, take, size)
-    part2 = find_first_blocking_byte(memory, take, size)
-
-    check(1, part1, 22 if is_sample else 312)
-    check(2, part2, "6,1" if is_sample else "28,26")
+expected = {
+    "sample": (22, "6,1"),
+    "input": (312, "28,26"),
+}

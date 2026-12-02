@@ -1,8 +1,11 @@
-import sys
 import unittest
 
 
-def parse(lines):
+def parse(text):
+    return find_antennas(text.splitlines())
+
+
+def find_antennas(lines):
     d = dict()
     for r, line in enumerate(lines):
         for c, char in enumerate(line):
@@ -14,7 +17,8 @@ def parse(lines):
     return d, len(lines), len(lines[0])
 
 
-def part1(antennas, max_r, max_c):
+def part1(city):
+    antennas, max_r, max_c = city
     antinodes = set()
 
     for locs in antennas.values():
@@ -24,7 +28,8 @@ def part1(antennas, max_r, max_c):
     return len(antinodes)
 
 
-def part2(antennas, max_r, max_c):
+def part2(city):
+    antennas, max_r, max_c = city
     antinodes = set()
 
     for locs in antennas.values():
@@ -78,9 +83,9 @@ def on_map(r, c, max_r, max_c):
 
 
 class Tests(unittest.TestCase):
-    def test_parse(self):
+    def test_find_antennas(self):
         self.assertEqual(
-            parse(
+            find_antennas(
                 [
                     "............",
                     "........0...",
@@ -121,31 +126,7 @@ class Tests(unittest.TestCase):
         )
 
 
-if __name__ == "__main__":
-    flags = set(arg for arg in sys.argv[1:] if arg.startswith("-"))
-    args = [arg for arg in sys.argv[1:] if not arg.startswith("-")]
-
-    filename = "sample.txt" if "-s" in flags or "--sample" in flags else "input.txt"
-    filename = args[0] if args else filename
-    is_sample = filename.startswith("sample")
-    run_tests = "-t" in flags or "--test" in flags
-
-    if run_tests:
-        unittest.main(argv=sys.argv[:1])
-
-    def check(part, actual, expected=None):
-        print(f"Part {part}{' (sample)' if is_sample else ''}: {actual} ", end="")
-        if expected is None:
-            print("❔")
-        else:
-            if actual != expected:
-                print(f"≠ {expected} ❌")
-                exit(1)
-            print("✅")
-
-    antennas, max_r, max_c = parse(open(filename).read().splitlines())
-    p1 = part1(antennas, max_r, max_c)
-    p2 = part2(antennas, max_r, max_c)
-
-    check(1, p1, 14 if is_sample else 327)
-    check(2, p2, 34 if is_sample else 1233)
+expected = {
+    "sample": (14, 34),
+    "input": (327, 1233),
+}

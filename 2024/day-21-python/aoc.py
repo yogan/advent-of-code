@@ -1,4 +1,3 @@
-import sys
 import unittest
 from functools import cache
 
@@ -61,6 +60,18 @@ NUM_MOVES = {
     "8": [("7", "<"), ("9", ">"), ("5", "v")],
     "9": [("8", "<"), ("6", "v")],
 }
+
+
+def parse(text):
+    return [line.strip() for line in text.splitlines()]
+
+
+def part1(codes):
+    return calc(codes, 2)
+
+
+def part2(codes):
+    return calc(codes, 25)
 
 
 def calc(codes, levels):
@@ -178,28 +189,7 @@ class Tests(unittest.TestCase):
         )
 
 
-if __name__ == "__main__":
-    flags = set(arg for arg in sys.argv[1:] if arg.startswith("-"))
-    args = [arg for arg in sys.argv[1:] if not arg.startswith("-")]
-
-    filename = "sample.txt" if "-s" in flags or "--sample" in flags else "input.txt"
-    filename = args[0] if args else filename
-    is_sample = filename.startswith("sample")
-    run_tests = "-t" in flags or "--test" in flags
-
-    if run_tests:
-        unittest.main(argv=sys.argv[:1])
-
-    def check(part, actual, expected=None):
-        print(f"Part {part}{' (sample)' if is_sample else ''}: {actual} ", end="")
-        if expected is None:
-            print("❔")
-        else:
-            if actual != expected:
-                print(f"≠ {expected} ❌")
-                exit(1)
-            print("✅")
-
-    codes = [line.strip() for line in open(filename).readlines()]
-    check(1, calc(codes, 2), 126384 if is_sample else 163086)
-    check(2, calc(codes, 25), 154115708116294 if is_sample else 198466286401228)
+expected = {
+    "sample": (126384, 154115708116294),
+    "input": (163086, 198466286401228),
+}

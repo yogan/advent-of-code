@@ -1,9 +1,8 @@
-import sys
 import unittest
 
 
-def parse(filename):
-    rules, updates = open(filename).read().strip().split("\n\n")
+def parse(text):
+    rules, updates = text.strip().split("\n\n")
     return (
         [line.split("|") for line in rules.split("\n")],
         [line.split(",") for line in updates.split("\n")],
@@ -41,11 +40,13 @@ def sum_updates(updates):
     return res
 
 
-def part1(rules, updates):
+def part1(manual):
+    rules, updates = manual
     return sum_updates([update for update in updates if is_ok(update, rules)])
 
 
-def part2(rules, updates):
+def part2(manual):
+    rules, updates = manual
     incorrect = [update for update in updates if not is_ok(update, rules)]
     fixed = [fix(update, rules) for update in incorrect]
 
@@ -53,7 +54,7 @@ def part2(rules, updates):
 
 
 class Tests(unittest.TestCase):
-    rules, updates = parse("sample.txt")
+    rules, updates = parse(open("sample.txt").read())
 
     def test_is_ok(self):
         self.assertEqual(is_ok(self.updates[0], self.rules), True)
@@ -70,31 +71,7 @@ class Tests(unittest.TestCase):
         )
 
 
-if __name__ == "__main__":
-    flags = set(arg for arg in sys.argv[1:] if arg.startswith("-"))
-    args = [arg for arg in sys.argv[1:] if not arg.startswith("-")]
-
-    filename = "sample.txt" if "-s" in flags or "--sample" in flags else "input.txt"
-    filename = args[0] if args else filename
-    is_sample = filename.startswith("sample")
-    run_tests = "-t" in flags or "--test" in flags
-
-    if run_tests:
-        unittest.main(argv=sys.argv[:1])
-
-    def check(part, actual, expected=None):
-        print(f"Part {part}{' (sample)' if is_sample else ''}: {actual} ", end="")
-        if expected is None:
-            print("❔")
-        else:
-            if actual != expected:
-                print(f"≠ {expected} ❌")
-                exit(1)
-            print("✅")
-
-    rules, updates = parse(filename)
-    p1 = part1(rules, updates)
-    p2 = part2(rules, updates)
-
-    check(1, p1, 143 if is_sample else 7074)
-    check(2, p2, 123 if is_sample else 4828)
+expected = {
+    "sample": (143, 123),
+    "input": (7074, 4828),
+}

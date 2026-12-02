@@ -1,6 +1,17 @@
 import re
-import sys
 import unittest
+
+
+def parse(text):
+    return text.splitlines()
+
+
+def part1(lines):
+    return scan(lines)
+
+
+def part2(lines):
+    return scan(lines, part2=True)
 
 
 def scan(lines, part2=False):
@@ -49,31 +60,7 @@ class Tests(unittest.TestCase):
         )
 
 
-if __name__ == "__main__":
-    flags = set(arg for arg in sys.argv[1:] if arg.startswith("-"))
-    args = [arg for arg in sys.argv[1:] if not arg.startswith("-")]
-
-    filename = "sample.txt" if "-s" in flags or "--sample" in flags else "input.txt"
-    filename = args[0] if args else filename
-    is_sample = filename.startswith("sample")
-    run_tests = "-t" in flags or "--test" in flags
-
-    if run_tests:
-        unittest.main(argv=sys.argv[:1])
-
-    def check(part, actual, expected=None):
-        print(f"Part {part}{' (sample)' if is_sample else ''}: {actual} ", end="")
-        if expected is None:
-            print("❔")
-        else:
-            if actual != expected:
-                print(f"≠ {expected} ❌")
-                exit(1)
-            print("✅")
-
-    lines = open(filename).readlines()
-    part1 = scan(lines)
-    part2 = scan(lines, part2=True)
-
-    check(1, part1, 161 + 161 if is_sample else 187194524)
-    check(2, part2, 161 + 48 if is_sample else 127092535)
+expected = {
+    "sample": (161 + 161, 161 + 48),
+    "input": (187194524, 127092535),
+}
