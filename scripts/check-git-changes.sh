@@ -1,6 +1,14 @@
 #!/bin/bash
+# Usage: check-git-changes.sh <sha> [<base>]
+# Counts changed files per area between <base> and <sha>. Without a usable
+# <base> (not given, all zeros for a new branch, or not in the clone after a
+# force push), only the last commit is compared with its parent.
 sha=$1
-names=$(git diff --name-only "${sha}"^ "${sha}" | grep -v README)
+base=${2:-}
+if [ -z "${base}" ] || ! git cat-file -e "${base}^{commit}" 2>/dev/null; then
+    base="${sha}^"
+fi
+names=$(git diff --name-only "${base}" "${sha}" | grep -v README)
 
 changes_ci=$(echo "${names}" | grep -c "^.github/workflows")
 changes_docker=$(echo "${names}" | grep -c "^Dockerfile")

@@ -35,11 +35,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v5
         with:
-          fetch-depth: 2
+          fetch-depth: 0  # base commit of a multi-commit push
 
       - name: Check Git changes
         id: git-diff-check
-        run: ./scripts/check-git-changes.sh ${{ github.sha }}
+        run: ./scripts/check-git-changes.sh ${{ github.sha }} ${{ github.event.before || github.event.pull_request.base.sha }}
 
   test-solutions:
     runs-on: ubuntu-latest
