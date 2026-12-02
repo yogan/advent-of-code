@@ -3,6 +3,7 @@ name: Test Templates
 on:
   push:
   pull_request:
+  workflow_dispatch:
   schedule:
     # run every night at 2:42 UTC (3:42/4:42 German time)
     - cron: '42 3 * * *'
@@ -32,7 +33,7 @@ jobs:
     container: ghcr.io/yogan/yogans-advent-of-code:latest
 
     needs: check-changes
-    if: ${{ github.event.schedule || needs.check-changes.outputs.changes-templates != '0' || needs.check-changes.outputs.changes-lib != '0' || needs.check-changes.outputs.changes-ci != '0' || needs.check-changes.outputs.changes-scripts != '0' }}
+    if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || needs.check-changes.outputs.changes-templates != '0' || needs.check-changes.outputs.changes-lib != '0' || needs.check-changes.outputs.changes-ci != '0' || needs.check-changes.outputs.changes-scripts != '0' }}
 
     steps:
       - name: Checkout code

@@ -3,6 +3,7 @@ name: Test Solutions
 on:
   push:
   pull_request:
+  workflow_dispatch:
   schedule:
     # run every night at 2:42 UTC (3:42/4:42 German time)
     - cron: '42 3 * * *'
@@ -46,7 +47,7 @@ jobs:
     container: ghcr.io/yogan/yogans-advent-of-code:latest
 
     needs: check-changes
-    if: ${{ github.event.schedule || needs.check-changes.outputs.any-changes != '0' }}
+    if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || needs.check-changes.outputs.any-changes != '0' }}
 
     strategy:
       fail-fast: false
@@ -55,77 +56,77 @@ jobs:
           - name: 'Shellcheck'
             target: 'shellcheck'
             command: './scripts/shellcheck.sh'
-            condition: ${{ github.event.schedule || needs.check-changes.outputs.changes-ci != '0' || needs.check-changes.outputs.changes-scripts != '0' }}
+            condition: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || needs.check-changes.outputs.changes-ci != '0' || needs.check-changes.outputs.changes-scripts != '0' }}
 
           - name: '2015'
             target: '2015'
             command: './scripts/test-days.sh 2015'
-            condition: ${{ github.event.schedule || needs.check-changes.outputs.changes-2015 != '0' || needs.check-changes.outputs.changes-ci != '0' || needs.check-changes.outputs.changes-scripts != '0' }}
+            condition: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || needs.check-changes.outputs.changes-2015 != '0' || needs.check-changes.outputs.changes-ci != '0' || needs.check-changes.outputs.changes-scripts != '0' }}
 
           - name: '2016'
             target: '2016'
             command: './scripts/test-days.sh 2016'
-            condition: ${{ github.event.schedule || needs.check-changes.outputs.changes-2016 != '0' || needs.check-changes.outputs.changes-lib != '0' || needs.check-changes.outputs.changes-ci != '0' || needs.check-changes.outputs.changes-scripts != '0' }}
+            condition: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || needs.check-changes.outputs.changes-2016 != '0' || needs.check-changes.outputs.changes-lib != '0' || needs.check-changes.outputs.changes-ci != '0' || needs.check-changes.outputs.changes-scripts != '0' }}
 
           - name: '2017'
             target: '2017'
             command: './scripts/test-days.sh 2017'
-            condition: ${{ github.event.schedule || needs.check-changes.outputs.changes-2017 != '0' || needs.check-changes.outputs.changes-ci != '0' || needs.check-changes.outputs.changes-scripts != '0' }}
+            condition: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || needs.check-changes.outputs.changes-2017 != '0' || needs.check-changes.outputs.changes-ci != '0' || needs.check-changes.outputs.changes-scripts != '0' }}
 
           - name: '2020'
             target: '2020'
             command: './2020-rust/test-ci.sh'
-            condition: ${{ github.event.schedule || needs.check-changes.outputs.changes-2020 != '0' || needs.check-changes.outputs.changes-ci != '0' || needs.check-changes.outputs.changes-scripts != '0' }}
+            condition: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || needs.check-changes.outputs.changes-2020 != '0' || needs.check-changes.outputs.changes-ci != '0' || needs.check-changes.outputs.changes-scripts != '0' }}
 
           - name: '2021'
             target: '2021'
             command: './2021-python/test-ci.sh'
-            condition: ${{ github.event.schedule || needs.check-changes.outputs.changes-2021 != '0' || needs.check-changes.outputs.changes-ci != '0' || needs.check-changes.outputs.changes-scripts != '0' }}
+            condition: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || needs.check-changes.outputs.changes-2021 != '0' || needs.check-changes.outputs.changes-ci != '0' || needs.check-changes.outputs.changes-scripts != '0' }}
 
           - name: '2022'
             target: '2022'
             command: './scripts/test-days.sh 2022'
-            condition: ${{ github.event.schedule || needs.check-changes.outputs.changes-2022 != '0' || needs.check-changes.outputs.changes-ci != '0' || needs.check-changes.outputs.changes-scripts != '0' }}
+            condition: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || needs.check-changes.outputs.changes-2022 != '0' || needs.check-changes.outputs.changes-ci != '0' || needs.check-changes.outputs.changes-scripts != '0' }}
 
           - name: '2023'
             target: '2023'
             command: './scripts/test-days.sh 2023'
-            condition: ${{ github.event.schedule || needs.check-changes.outputs.changes-2023 != '0' || needs.check-changes.outputs.changes-ci != '0' || needs.check-changes.outputs.changes-scripts != '0' }}
+            condition: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || needs.check-changes.outputs.changes-2023 != '0' || needs.check-changes.outputs.changes-ci != '0' || needs.check-changes.outputs.changes-scripts != '0' }}
 
           - name: '2024'
             target: '2024'
             command: './scripts/test-days.sh 2024'
-            condition: ${{ github.event.schedule || needs.check-changes.outputs.changes-2024 != '0' || needs.check-changes.outputs.changes-lib != '0' || needs.check-changes.outputs.changes-ci != '0' || needs.check-changes.outputs.changes-scripts != '0' }}
+            condition: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || needs.check-changes.outputs.changes-2024 != '0' || needs.check-changes.outputs.changes-lib != '0' || needs.check-changes.outputs.changes-ci != '0' || needs.check-changes.outputs.changes-scripts != '0' }}
 
           - name: '2025'
             target: '2025'
             command: './scripts/test-days.sh 2025'
-            condition: ${{ github.event.schedule || needs.check-changes.outputs.changes-2025 != '0' || needs.check-changes.outputs.changes-lib != '0' || needs.check-changes.outputs.changes-ci != '0' || needs.check-changes.outputs.changes-scripts != '0' }}
+            condition: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || needs.check-changes.outputs.changes-2025 != '0' || needs.check-changes.outputs.changes-lib != '0' || needs.check-changes.outputs.changes-ci != '0' || needs.check-changes.outputs.changes-scripts != '0' }}
 
           - name: '2026'
             target: '2026'
             command: './scripts/test-days.sh 2026'
-            condition: ${{ github.event.schedule || needs.check-changes.outputs.changes-2026 != '0' || needs.check-changes.outputs.changes-lib != '0' || needs.check-changes.outputs.changes-ci != '0' || needs.check-changes.outputs.changes-scripts != '0' }}
+            condition: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || needs.check-changes.outputs.changes-2026 != '0' || needs.check-changes.outputs.changes-lib != '0' || needs.check-changes.outputs.changes-ci != '0' || needs.check-changes.outputs.changes-scripts != '0' }}
 
           - name: 'Vim'
             target: 'vim'
             command: './scripts/test-vim.sh'
-            condition: ${{ github.event.schedule || needs.check-changes.outputs.changes-vim != '0' || needs.check-changes.outputs.changes-ci != '0' || needs.check-changes.outputs.changes-scripts != '0' }}
+            condition: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || needs.check-changes.outputs.changes-vim != '0' || needs.check-changes.outputs.changes-ci != '0' || needs.check-changes.outputs.changes-scripts != '0' }}
 
           - name: 'Codyssi'
             target: 'codyssi'
             command: "./scripts/test-days.sh 'codyssi/2025'"
-            condition: ${{ github.event.schedule || needs.check-changes.outputs.changes-codyssi != '0' || needs.check-changes.outputs.changes-ci != '0' || needs.check-changes.outputs.changes-scripts != '0' }}
+            condition: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || needs.check-changes.outputs.changes-codyssi != '0' || needs.check-changes.outputs.changes-ci != '0' || needs.check-changes.outputs.changes-scripts != '0' }}
 
           - name: 'i18n puzzles'
             target: 'i18n'
             command: "./scripts/test-days.sh 'i18n-puzzles/2025'"
-            condition: ${{ github.event.schedule || needs.check-changes.outputs.changes-i18n != '0' || needs.check-changes.outputs.changes-ci != '0' || needs.check-changes.outputs.changes-scripts != '0' }}
+            condition: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || needs.check-changes.outputs.changes-i18n != '0' || needs.check-changes.outputs.changes-ci != '0' || needs.check-changes.outputs.changes-scripts != '0' }}
 
           - name: 'Everybody Codes'
             target: 'everybody-codes'
             command: "./scripts/test-days.sh 'everybody-codes/2025'"
-            condition: ${{ github.event.schedule || needs.check-changes.outputs.changes-everybody-codes != '0' || needs.check-changes.outputs.changes-ci != '0' || needs.check-changes.outputs.changes-scripts != '0' }}
+            condition: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || needs.check-changes.outputs.changes-everybody-codes != '0' || needs.check-changes.outputs.changes-ci != '0' || needs.check-changes.outputs.changes-scripts != '0' }}
 
     env:
       AOC_SESSION: ${{ secrets.AOC_SESSION }}
