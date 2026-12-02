@@ -5,6 +5,7 @@ names=$(git diff --name-only "${sha}"^ "${sha}" | grep -v README)
 changes_ci=$(echo "${names}" | grep -c "^.github/workflows")
 changes_docker=$(echo "${names}" | grep -c "^Dockerfile")
 changes_scripts=$(echo "${names}" | grep -c "^scripts")
+changes_lib=$(echo "${names}" | grep -c "^lib")
 changes_templates=$(echo "${names}" | grep -c "^templates")
 changes_vim=$(echo "${names}" | grep -c "^vim")
 changes_codyssi=$(echo "${names}" | grep -c "^codyssi")
@@ -26,6 +27,7 @@ changes_2026=$(echo "${names}" | grep -c "^2026")
 # There is no point in running any solution or template tests in that case.
 any_changes=$((changes_ci + \
     changes_scripts + \
+    changes_lib + \
     changes_templates + \
     changes_vim + \
     changes_codyssi + \
@@ -45,6 +47,7 @@ any_changes=$((changes_ci + \
 echo "changes-ci=${changes_ci}" | tee -a "${GITHUB_OUTPUT}"
 echo "changes-docker=${changes_docker}" | tee -a "${GITHUB_OUTPUT}"
 echo "changes-scripts=${changes_scripts}" | tee -a "${GITHUB_OUTPUT}"
+echo "changes-lib=${changes_lib}" | tee -a "${GITHUB_OUTPUT}"
 echo "changes-templates=${changes_templates}" | tee -a "${GITHUB_OUTPUT}"
 echo "changes-vim=${changes_vim}" | tee -a "${GITHUB_OUTPUT}"
 echo "changes-codyssi=${changes_codyssi}" | tee -a "${GITHUB_OUTPUT}"

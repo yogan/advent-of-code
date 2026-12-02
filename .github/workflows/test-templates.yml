@@ -15,6 +15,7 @@ jobs:
       changes-ci: ${{ steps.git-diff-check.outputs.changes-ci }}
       changes-scripts: ${{ steps.git-diff-check.outputs.changes-scripts }}
       changes-templates: ${{ steps.git-diff-check.outputs.changes-templates }}
+      changes-lib: ${{ steps.git-diff-check.outputs.changes-lib }}
 
     steps:
       - name: Checkout code
@@ -31,7 +32,7 @@ jobs:
     container: ghcr.io/yogan/yogans-advent-of-code:latest
 
     needs: check-changes
-    if: ${{ github.event.schedule || needs.check-changes.outputs.changes-templates != '0' || needs.check-changes.outputs.changes-ci != '0' || needs.check-changes.outputs.changes-scripts != '0' }}
+    if: ${{ github.event.schedule || needs.check-changes.outputs.changes-templates != '0' || needs.check-changes.outputs.changes-lib != '0' || needs.check-changes.outputs.changes-ci != '0' || needs.check-changes.outputs.changes-scripts != '0' }}
 
     steps:
       - name: Checkout code

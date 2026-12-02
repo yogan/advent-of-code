@@ -1,9 +1,27 @@
-import sys
 import unittest
 
 
+def parse(text):
+    return [[int(num) for num in line.split("x")] for line in text.splitlines()]
+
+
 def part1(boxes):
-    return sum([volume(box) for box in boxes])
+    return sum(volume(box) for box in boxes)
+
+
+def part2(boxes):
+    return sum(surface(box) for box in boxes)
+
+
+# Alternative to part1/part2 (keep only one), when both parts share the work.
+# The name solve is reserved for this, so don't use it for a helper function.
+#
+# def solve(boxes):
+#     volumes, surfaces = zip(*((volume(box), surface(box)) for box in boxes))
+#     return sum(volumes), sum(surfaces)
+#
+# parse, part1, part2 and solve can take a `sample` parameter (True/False),
+# e.g. `def part1(boxes, sample):` for a grid size that differs for the sample.
 
 
 def volume(box):
@@ -11,11 +29,9 @@ def volume(box):
     return l * w * h
 
 
-def parse():
-    return [
-        [int(num) for num in line.strip().split("x")]
-        for line in open(filename).readlines()
-    ]
+def surface(box):
+    l, w, h = box
+    return 2 * (l * w + w * h + h * l)
 
 
 class Tests(unittest.TestCase):
@@ -23,42 +39,9 @@ class Tests(unittest.TestCase):
         self.assertEqual(volume([2, 3, 4]), 24)
 
 
-def main():
-    failures = 0
-    failures += check(1, part1(parse()), 9876 if is_sample else None)
-
-    exit(failures)
-
-
-def check(part, actual, expected=None):
-    failure = 0
-
-    if expected is None:
-        symbol = "🤔"
-        result = f"{actual}"
-    elif actual == expected:
-        symbol = "✅"
-        result = f"{actual}"
-    else:
-        symbol = "❌"
-        result = f"{actual} ≠ {expected}"
-        failure = 1
-
-    print(f"{symbol} Part {part}{' (sample)' if is_sample else ''}: {result}")
-    return failure
-
-
-if __name__ == "__main__":
-    flags = set(arg for arg in sys.argv[1:] if arg.startswith("-"))
-    args = [arg for arg in sys.argv[1:] if not arg.startswith("-")]
-
-    is_sample = "-s" in flags or "--sample" in flags
-    run_tests = "-t" in flags or "--test" in flags
-
-    filename = "sample.txt" if is_sample else "input.txt"
-    filename = args[0] if args else filename
-
-    if run_tests:
-        unittest.main(argv=sys.argv[:1])
-
-    main()
+# None or left out: answer not known yet, result is printed unchecked
+# ...: part is not printed for this file (part1/part2 are not even called)
+expected = {
+    "sample": (9876, 21756),
+    "input": (None, None),
+}
