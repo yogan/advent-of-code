@@ -5,3 +5,7 @@ ignorePatterns:
   # Reddit links currently don't work in GitHub Actions, see:
   # https://github.com/UmbrellaDocs/linkspector/issues/76
   - pattern: '^https://(old\.|www\.)?reddit\.com'
+  # Those sites answer GitHub Actions runners with 403 (bot protection),
+  # while the links work fine in a browser.
+  - pattern: '^https://rosettacode\.org'
+  - pattern: '^https://en\.cppreference\.com'
