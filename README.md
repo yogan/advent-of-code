@@ -9,7 +9,7 @@
 * [2023 solutions](2023/README.md) 50/50 ✨ (6 languages, mostly Python)
 * [2024 solutions](2024/README.md) 50/50 ✨ (Awk, Bash, C#, Dart, Elixir, Fortran, Gleam, Haskell, Idris, Julia, Kotlin, Lua, MATLAB, Nim, OCaml, Python, Vim)
 * [2025 solutions](2025/README.md) 24/24 ✨ (Python, Gleam, Rust, Haskell, Zig, Elixir, Julia, Kotlin, Nim, Awk, F#)
-* [2026 solutions](2026/README.md) 5/24 ✨ (Python)
+* [2026 solutions](2026/README.md) 6/24 ✨ (Python)
 * [Vim solutions](vim/README.md) 40 ✨ (from 20 days over all years)
 
 ## Other Coding Puzzles
