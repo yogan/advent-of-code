@@ -1,46 +1,38 @@
 import unittest
 
 
+def part1(grid):
+    return sum(dr == 0 for dr, _ in squares(grid))
+
+
+def part2(grid):
+    return sum(1 for _ in squares(grid))
+
+
+def squares(grid):
+    for r, c in grid:
+        for rr, cc in grid:
+            # (r, c) and (rr, cc) are one side of a possible square
+            dr, dc = rr - r, cc - c
+            # Of a square's 4 sides (taken in rotation order), exactly one
+            # points into this quadrant, so each square is yielded once.
+            if (
+                dr >= 0
+                and dc > 0
+                # extension of (r, c) with a 90 deg turned side
+                and (r - dc, c + dr) in grid
+                # extension of (rr, cc) with a 90 deg turned side
+                and (rr - dc, cc + dr) in grid
+            ):
+                yield dr, dc
+
+
 def parse(text):
     return {
         (r, c)
         for r, row in enumerate(text.splitlines())
         for c, char in enumerate(row)
         if char == "#"
-    }
-
-
-def part1(grid):
-    total = 0
-    for r, c in grid:
-        for d in {cc - c for rr, cc in grid if rr == r and cc > c}:
-            if {(r + d, c), (r, c + d), (r + d, c + d)} <= grid:
-                total += 1
-    return total
-
-
-def part2(grid):
-    total = 0
-
-    for r, c in grid:
-        for dr, dc in candidates(r, c, grid):
-            A = (r, c)
-            B = (r + dr, c + dc)
-            C = (r - dc, c + dr)
-            D = (r + dr - dc, c + dc + dr)
-            if {A, B, C, D} <= grid:
-                total += 1
-
-    return total
-
-
-# Find trees in quadrant right/below, return as set of distance vectors
-def candidates(r, c, grid):
-    return {
-        (dr, dc)
-        for rr, cc in grid
-        for dr, dc in [(rr - r, cc - c)]
-        if (r, c) != (rr, cc) and cc > c and rr >= r
     }
 
 
